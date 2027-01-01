@@ -9,7 +9,8 @@ class Tutorial2ClassesTests {
 
     @Test
     void productControllerReturnsEncapsulatedProduct() {
-        Product product = new ProductController().getById(1L);
+        ProductService service = new ProductService();
+        Product product = service.addProduct(new Product(null, "Laptop", 999.99));
 
         assertEquals(1L, product.getId());
         assertEquals("Laptop", product.getName());
